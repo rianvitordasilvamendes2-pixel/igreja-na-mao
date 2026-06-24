@@ -1,0 +1,756 @@
+
+Contribuicao · HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contribua — Igreja Conectada</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+ 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+:root {
+  --blue: #1A56B4;
+  --blue-dark: #134496;
+  --blue-light: #EBF2FF;
+  --text: #1C2340;
+  --muted: #6B7280;
+  --border: #D1D9E6;
+  --bg: #F2F5FA;
+  --white: #FFFFFF;
+  --green: #16A34A;
+  --green-bg: #F0FDF4;
+  --green-border: #BBF7D0;
+  --amber-bg: #FFFBEB;
+  --amber-border: #FDE68A;
+  --amber-text: #92400E;
+  --font: 'Inter', sans-serif;
+}
+ 
+html, body {
+  font-family: var(--font);
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+ 
+/* ─── WRAPPER ─── */
+.wrapper {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+}
+ 
+/* ─── DESKTOP ─── */
+@media (min-width: 600px) {
+  body {
+    background: #CBD5E8;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 20px 60px;
+  }
+  .wrapper {
+    min-height: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+  }
+}
+ 
+/* ─── HEADER ─── */
+.header {
+  background: var(--blue);
+  padding: 32px 24px 28px;
+  text-align: center;
+}
+.header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+.header p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.78);
+  font-weight: 400;
+}
+ 
+/* ─── TABS ─── */
+.tabs {
+  display: flex;
+  background: var(--blue);
+  padding: 0 20px;
+  gap: 3px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 13px 0 11px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  cursor: pointer;
+  border-radius: 10px 10px 0 0;
+  transition: background .15s, color .15s;
+  user-select: none;
+}
+.tab.active  { background: #fff; color: var(--blue); }
+.tab.inactive{ background: transparent; color: rgba(255,255,255,0.65); }
+.tab.inactive:hover { color: #fff; }
+ 
+/* ─── CONTENT AREA ─── */
+.content {
+  background: var(--bg);
+  padding: 0 16px 24px;
+}
+ 
+/* ─── WHITE CARD ─── */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 22px 18px;
+  margin-top: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+ 
+/* ─── FIELD ─── */
+.field { margin-bottom: 20px; }
+.field:last-child { margin-bottom: 0; }
+ 
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 9px;
+}
+.label-icon {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.label-icon svg { width: 20px; height: 20px; }
+.label-icon-rs {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+ 
+.input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  font-size: 15px;
+  color: var(--text);
+  font-family: var(--font);
+  background: var(--white);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  -webkit-appearance: none;
+}
+.input::placeholder { color: #C2C8D4; }
+.input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26,86,180,0.1);
+}
+ 
+/* ─── PIX SECTION ─── */
+.pix-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+.pix-header-text { font-size: 14px; font-weight: 700; color: var(--text); }
+.pix-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #32BCAD 0%, #5D4EFF 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pix-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  padding-left: 37px;
+}
+ 
+.pix-box {
+  border: 1.5px solid #D6E0F5;
+  border-radius: 12px;
+  background: #F7FAFF;
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.pix-left { flex: 1; min-width: 0; }
+.pix-type { font-size: 12px; font-weight: 600; color: var(--blue); margin-bottom: 5px; }
+.pix-key  { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 12px; letter-spacing: -0.2px; }
+ 
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: border-color .15s, color .15s, background .15s;
+  white-space: nowrap;
+}
+.btn-copy:hover  { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.btn-copy:active { transform: scale(0.97); }
+ 
+/* QR code */
+.qr-wrap {
+  width: 88px; height: 88px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.qr-wrap svg { width: 76px; height: 76px; display: block; }
+ 
+/* Tip amber */
+.tip-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+.tip-icon { font-size: 16px; flex-shrink: 0; line-height: 1.4; }
+.tip-text  { font-size: 12px; color: var(--amber-text); line-height: 1.6; }
+ 
+/* ─── UPLOAD ─── */
+.upload-header {
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 4px;
+}
+.upload-header-text { font-size: 14px; font-weight: 700; color: var(--text); }
+.upload-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; padding-left: 37px; }
+ 
+.upload-area {
+  border: 2px dashed #B8C7DE;
+  border-radius: 12px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+  background: #FAFBFF;
+  transition: border-color .15s, background .15s;
+}
+.upload-area:hover { border-color: var(--blue); background: var(--blue-light); }
+.upload-cloud { font-size: 28px; margin-bottom: 7px; }
+.upload-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.upload-hint  { font-size: 11px; color: var(--muted); }
+.file-chosen  { display: none; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--green); text-align: center; }
+ 
+/* ─── SEND BUTTON ─── */
+.btn-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 14px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font);
+  letter-spacing: 0.2px;
+  transition: background .15s, transform .1s;
+}
+.btn-send:hover  { background: var(--blue-dark); }
+.btn-send:active { transform: scale(0.98); }
+ 
+/* ─── SUCCESS BOX ─── */
+.success-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.success-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.success-title { font-size: 13px; font-weight: 700; color: #14532D; margin-bottom: 4px; }
+.success-text  { font-size: 12px; color: #166534; line-height: 1.55; }
+ 
+/* ─── URL BAR ─── */
+.url-bar {
+  background: var(--white);
+  border-top: 1px solid #E5EAF2;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 16px;
+  border-radius: 0 0 16px 16px;
+}
+</style>
+</head>
+<body>
+ 
+<div class="wrapper">
+ 
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <h1>Contribua</h1>
+    <p>Escolha abaixo como deseja contribuir</p>
+  </div>
+ 
+  <!-- ══ TABS ══ -->
+  <div class="tabs">
+    <div class="tab active"   id="tab-dizimo" onclick="switchTab('dizimo')">DÍZIMO</div>
+    <div class="tab inactive" id="tab-oferta" onclick="switchTab('oferta')">OFERTA</div>
+  </div>
+ 
+  <!-- ══ CONTENT ══ -->
+  <div class="content">
+ 
+    <!-- Nome + Valor -->
+    <div class="card">
+      <!-- Nome -->
+      <div class="field">
+        <div class="field-label">
+          <div class="label-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1A56B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          Nome Completo
+        </div>
+        <input class="input" type="text" placeholder="Digite seu nome completo" id="nome-input"/>
+      </div>
+      <!-- Valor -->
+      <div class="field">
+        <div class="field-label">
+          <div class="label-icon-rs">R$</div>
+          Valor
+        </div>
+        <input class="input" type="tel" placeholder="R$ 0,00" id="valor-input" oninput="formatVal(this)"/>
+      </div>
+    </div>
+ 
+    <!-- PIX -->
+    <div class="card">
+      <div class="pix-header">
+        <div class="pix-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pix-header-text">Pague com PIX</div>
+      </div>
+      <div class="pix-sub">Escaneie o QR Code ou copie a chave PIX</div>
+ 
+      <div class="pix-box">
+        <div class="pix-left">
+          <div class="pix-type">Chave PIX (CNPJ)</div>
+          <div class="pix-key">12.345.678/0001-90</div>
+          <button class="btn-copy" onclick="copyKey()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span id="copy-label">Copiar chave</span>
+          </button>
+        </div>
+ 
+        <!-- QR Code SVG -->
+        <div class="qr-wrap">
+          <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <rect width="29" height="29" fill="white"/>
+            <!-- Top-left finder -->
+            <rect x="0" y="0" width="7" height="7" fill="#000"/>
+            <rect x="1" y="1" width="5" height="5" fill="#fff"/>
+            <rect x="2" y="2" width="3" height="3" fill="#000"/>
+            <!-- Top-right finder -->
+            <rect x="22" y="0" width="7" height="7" fill="#000"/>
+            <rect x="23" y="1" width="5" height="5" fill="#fff"/>
+            <rect x="24" y="2" width="3" height="3" fill="#000"/>
+            <!-- Bottom-left finder -->
+            <rect x="0" y="22" width="7" height="7" fill="#000"/>
+            <rect x="1" y="23" width="5" height="5" fill="#fff"/>
+            <rect x="2" y="24" width="3" height="3" fill="#000"/>
+            <!-- Data modules row 0 -->
+            <rect x="8" y="0" width="1" height="1" fill="#000"/>
+            <rect x="10" y="0" width="1" height="1" fill="#000"/>
+            <rect x="12" y="0" width="2" height="1" fill="#000"/>
+            <rect x="15" y="0" width="1" height="1" fill="#000"/>
+            <rect x="18" y="0" width="2" height="1" fill="#000"/>
+            <rect x="21" y="0" width="1" height="1" fill="#000"/>
+            <!-- row 1 -->
+            <rect x="9" y="1" width="2" height="1" fill="#000"/>
+            <rect x="13" y="1" width="1" height="1" fill="#000"/>
+            <rect x="16" y="1" width="2" height="1" fill="#000"/>
+            <rect x="20" y="1" width="1" height="1" fill="#000"/>
+            <!-- row 2 -->
+            <rect x="8" y="2" width="1" height="1" fill="#000"/>
+            <rect x="11" y="2" width="1" height="1" fill="#000"/>
+            <rect x="14" y="2" width="1" height="1" fill="#000"/>
+            <rect x="17" y="2" width="2" height="1" fill="#000"/>
+            <rect x="21" y="2" width="1" height="1" fill="#000"/>
+            <!-- row 3 -->
+            <rect x="9" y="3" width="1" height="1" fill="#000"/>
+            <rect x="12" y="3" width="2" height="1" fill="#000"/>
+            <rect x="16" y="3" width="1" height="1" fill="#000"/>
+            <rect x="19" y="3" width="1" height="1" fill="#000"/>
+            <rect x="21" y="3" width="1" height="1" fill="#000"/>
+            <!-- row 4 -->
+            <rect x="8" y="4" width="2" height="1" fill="#000"/>
+            <rect x="11" y="4" width="1" height="1" fill="#000"/>
+            <rect x="14" y="4" width="2" height="1" fill="#000"/>
+            <rect x="18" y="4" width="2" height="1" fill="#000"/>
+            <!-- row 5 -->
+            <rect x="9" y="5" width="1" height="1" fill="#000"/>
+            <rect x="12" y="5" width="1" height="1" fill="#000"/>
+            <rect x="15" y="5" width="1" height="1" fill="#000"/>
+            <rect x="17" y="5" width="1" height="1" fill="#000"/>
+            <rect x="20" y="5" width="2" height="1" fill="#000"/>
+            <!-- row 6 -->
+            <rect x="8" y="6" width="1" height="1" fill="#000"/>
+            <rect x="10" y="6" width="2" height="1" fill="#000"/>
+            <rect x="14" y="6" width="1" height="1" fill="#000"/>
+            <rect x="16" y="6" width="2" height="1" fill="#000"/>
+            <rect x="19" y="6" width="1" height="1" fill="#000"/>
+            <rect x="21" y="6" width="1" height="1" fill="#000"/>
+            <!-- row 7 (timing) -->
+            <rect x="7" y="7" width="1" height="1" fill="#000"/>
+            <rect x="9" y="7" width="1" height="1" fill="#000"/>
+            <rect x="11" y="7" width="1" height="1" fill="#000"/>
+            <rect x="13" y="7" width="1" height="1" fill="#000"/>
+            <rect x="15" y="7" width="1" height="1" fill="#000"/>
+            <rect x="17" y="7" width="1" height="1" fill="#000"/>
+            <rect x="19" y="7" width="1" height="1" fill="#000"/>
+            <rect x="21" y="7" width="1" height="1" fill="#000"/>
+            <!-- rows 8-21 data -->
+            <rect x="0" y="8" width="1" height="1" fill="#000"/>
+            <rect x="2" y="8" width="2" height="1" fill="#000"/>
+            <rect x="6" y="8" width="1" height="1" fill="#000"/>
+            <rect x="8" y="8" width="2" height="1" fill="#000"/>
+            <rect x="12" y="8" width="1" height="1" fill="#000"/>
+            <rect x="14" y="8" width="2" height="1" fill="#000"/>
+            <rect x="17" y="8" width="1" height="1" fill="#000"/>
+            <rect x="20" y="8" width="2" height="1" fill="#000"/>
+            <rect x="23" y="8" width="1" height="1" fill="#000"/>
+            <rect x="25" y="8" width="2" height="1" fill="#000"/>
+            <rect x="28" y="8" width="1" height="1" fill="#000"/>
+            <rect x="1" y="9" width="1" height="1" fill="#000"/>
+            <rect x="4" y="9" width="1" height="1" fill="#000"/>
+            <rect x="7" y="9" width="1" height="1" fill="#000"/>
+            <rect x="10" y="9" width="2" height="1" fill="#000"/>
+            <rect x="13" y="9" width="1" height="1" fill="#000"/>
+            <rect x="16" y="9" width="1" height="1" fill="#000"/>
+            <rect x="19" y="9" width="1" height="1" fill="#000"/>
+            <rect x="22" y="9" width="1" height="1" fill="#000"/>
+            <rect x="24" y="9" width="1" height="1" fill="#000"/>
+            <rect x="27" y="9" width="2" height="1" fill="#000"/>
+            <rect x="0" y="10" width="2" height="1" fill="#000"/>
+            <rect x="3" y="10" width="1" height="1" fill="#000"/>
+            <rect x="5" y="10" width="1" height="1" fill="#000"/>
+            <rect x="8" y="10" width="1" height="1" fill="#000"/>
+            <rect x="11" y="10" width="2" height="1" fill="#000"/>
+            <rect x="15" y="10" width="1" height="1" fill="#000"/>
+            <rect x="17" y="10" width="2" height="1" fill="#000"/>
+            <rect x="20" y="10" width="1" height="1" fill="#000"/>
+            <rect x="23" y="10" width="2" height="1" fill="#000"/>
+            <rect x="26" y="10" width="1" height="1" fill="#000"/>
+            <rect x="0" y="11" width="1" height="1" fill="#000"/>
+            <rect x="3" y="11" width="2" height="1" fill="#000"/>
+            <rect x="7" y="11" width="2" height="1" fill="#000"/>
+            <rect x="10" y="11" width="1" height="1" fill="#000"/>
+            <rect x="13" y="11" width="1" height="1" fill="#000"/>
+            <rect x="16" y="11" width="1" height="1" fill="#000"/>
+            <rect x="19" y="11" width="2" height="1" fill="#000"/>
+            <rect x="22" y="11" width="1" height="1" fill="#000"/>
+            <rect x="25" y="11" width="2" height="1" fill="#000"/>
+            <rect x="28" y="11" width="1" height="1" fill="#000"/>
+            <rect x="1" y="12" width="2" height="1" fill="#000"/>
+            <rect x="4" y="12" width="1" height="1" fill="#000"/>
+            <rect x="8" y="12" width="1" height="1" fill="#000"/>
+            <rect x="11" y="12" width="1" height="1" fill="#000"/>
+            <rect x="14" y="12" width="2" height="1" fill="#000"/>
+            <rect x="17" y="12" width="1" height="1" fill="#000"/>
+            <rect x="20" y="12" width="2" height="1" fill="#000"/>
+            <rect x="24" y="12" width="1" height="1" fill="#000"/>
+            <rect x="27" y="12" width="1" height="1" fill="#000"/>
+            <rect x="0" y="13" width="1" height="1" fill="#000"/>
+            <rect x="2" y="13" width="1" height="1" fill="#000"/>
+            <rect x="5" y="13" width="2" height="1" fill="#000"/>
+            <rect x="9" y="13" width="2" height="1" fill="#000"/>
+            <rect x="13" y="13" width="1" height="1" fill="#000"/>
+            <rect x="15" y="13" width="2" height="1" fill="#000"/>
+            <rect x="18" y="13" width="1" height="1" fill="#000"/>
+            <rect x="21" y="13" width="2" height="1" fill="#000"/>
+            <rect x="25" y="13" width="1" height="1" fill="#000"/>
+            <rect x="28" y="13" width="1" height="1" fill="#000"/>
+            <rect x="7" y="14" width="1" height="1" fill="#000"/>
+            <rect x="9" y="14" width="2" height="1" fill="#000"/>
+            <rect x="12" y="14" width="1" height="1" fill="#000"/>
+            <rect x="15" y="14" width="1" height="1" fill="#000"/>
+            <rect x="18" y="14" width="2" height="1" fill="#000"/>
+            <rect x="22" y="14" width="1" height="1" fill="#000"/>
+            <rect x="25" y="14" width="2" height="1" fill="#000"/>
+            <rect x="8" y="15" width="1" height="1" fill="#000"/>
+            <rect x="11" y="15" width="2" height="1" fill="#000"/>
+            <rect x="14" y="15" width="1" height="1" fill="#000"/>
+            <rect x="16" y="15" width="2" height="1" fill="#000"/>
+            <rect x="19" y="15" width="1" height="1" fill="#000"/>
+            <rect x="22" y="15" width="1" height="1" fill="#000"/>
+            <rect x="25" y="15" width="1" height="1" fill="#000"/>
+            <rect x="28" y="15" width="1" height="1" fill="#000"/>
+            <rect x="7" y="16" width="2" height="1" fill="#000"/>
+            <rect x="10" y="16" width="1" height="1" fill="#000"/>
+            <rect x="13" y="16" width="2" height="1" fill="#000"/>
+            <rect x="17" y="16" width="1" height="1" fill="#000"/>
+            <rect x="20" y="16" width="2" height="1" fill="#000"/>
+            <rect x="24" y="16" width="1" height="1" fill="#000"/>
+            <rect x="27" y="16" width="2" height="1" fill="#000"/>
+            <rect x="0" y="17" width="2" height="1" fill="#000"/>
+            <rect x="3" y="17" width="1" height="1" fill="#000"/>
+            <rect x="5" y="17" width="1" height="1" fill="#000"/>
+            <rect x="8" y="17" width="1" height="1" fill="#000"/>
+            <rect x="11" y="17" width="2" height="1" fill="#000"/>
+            <rect x="14" y="17" width="1" height="1" fill="#000"/>
+            <rect x="17" y="17" width="1" height="1" fill="#000"/>
+            <rect x="20" y="17" width="1" height="1" fill="#000"/>
+            <rect x="23" y="17" width="2" height="1" fill="#000"/>
+            <rect x="26" y="17" width="2" height="1" fill="#000"/>
+            <rect x="0" y="18" width="1" height="1" fill="#000"/>
+            <rect x="4" y="18" width="2" height="1" fill="#000"/>
+            <rect x="7" y="18" width="1" height="1" fill="#000"/>
+            <rect x="10" y="18" width="2" height="1" fill="#000"/>
+            <rect x="13" y="18" width="1" height="1" fill="#000"/>
+            <rect x="16" y="18" width="2" height="1" fill="#000"/>
+            <rect x="19" y="18" width="1" height="1" fill="#000"/>
+            <rect x="22" y="18" width="2" height="1" fill="#000"/>
+            <rect x="25" y="18" width="1" height="1" fill="#000"/>
+            <rect x="28" y="18" width="1" height="1" fill="#000"/>
+            <rect x="1" y="19" width="1" height="1" fill="#000"/>
+            <rect x="3" y="19" width="2" height="1" fill="#000"/>
+            <rect x="6" y="19" width="1" height="1" fill="#000"/>
+            <rect x="9" y="19" width="1" height="1" fill="#000"/>
+            <rect x="12" y="19" width="2" height="1" fill="#000"/>
+            <rect x="15" y="19" width="1" height="1" fill="#000"/>
+            <rect x="18" y="19" width="2" height="1" fill="#000"/>
+            <rect x="21" y="19" width="1" height="1" fill="#000"/>
+            <rect x="24" y="19" width="1" height="1" fill="#000"/>
+            <rect x="27" y="19" width="2" height="1" fill="#000"/>
+            <rect x="0" y="20" width="1" height="1" fill="#000"/>
+            <rect x="2" y="20" width="2" height="1" fill="#000"/>
+            <rect x="5" y="20" width="1" height="1" fill="#000"/>
+            <rect x="8" y="20" width="2" height="1" fill="#000"/>
+            <rect x="11" y="20" width="1" height="1" fill="#000"/>
+            <rect x="14" y="20" width="1" height="1" fill="#000"/>
+            <rect x="17" y="20" width="2" height="1" fill="#000"/>
+            <rect x="20" y="20" width="1" height="1" fill="#000"/>
+            <rect x="23" y="20" width="1" height="1" fill="#000"/>
+            <rect x="26" y="20" width="2" height="1" fill="#000"/>
+            <!-- row 21 timing -->
+            <rect x="7" y="21" width="1" height="1" fill="#000"/>
+            <rect x="9" y="21" width="1" height="1" fill="#000"/>
+            <rect x="11" y="21" width="1" height="1" fill="#000"/>
+            <rect x="13" y="21" width="1" height="1" fill="#000"/>
+            <rect x="15" y="21" width="1" height="1" fill="#000"/>
+            <rect x="17" y="21" width="1" height="1" fill="#000"/>
+            <rect x="19" y="21" width="1" height="1" fill="#000"/>
+            <rect x="21" y="21" width="1" height="1" fill="#000"/>
+            <!-- rows 22-28 -->
+            <rect x="8" y="22" width="2" height="1" fill="#000"/>
+            <rect x="11" y="22" width="1" height="1" fill="#000"/>
+            <rect x="14" y="22" width="2" height="1" fill="#000"/>
+            <rect x="17" y="22" width="1" height="1" fill="#000"/>
+            <rect x="20" y="22" width="1" height="1" fill="#000"/>
+            <rect x="23" y="22" width="2" height="1" fill="#000"/>
+            <rect x="26" y="22" width="1" height="1" fill="#000"/>
+            <rect x="9" y="23" width="1" height="1" fill="#000"/>
+            <rect x="12" y="23" width="2" height="1" fill="#000"/>
+            <rect x="15" y="23" width="1" height="1" fill="#000"/>
+            <rect x="18" y="23" width="2" height="1" fill="#000"/>
+            <rect x="22" y="23" width="1" height="1" fill="#000"/>
+            <rect x="25" y="23" width="2" height="1" fill="#000"/>
+            <rect x="28" y="23" width="1" height="1" fill="#000"/>
+            <rect x="8" y="24" width="1" height="1" fill="#000"/>
+            <rect x="11" y="24" width="2" height="1" fill="#000"/>
+            <rect x="14" y="24" width="1" height="1" fill="#000"/>
+            <rect x="17" y="24" width="1" height="1" fill="#000"/>
+            <rect x="20" y="24" width="2" height="1" fill="#000"/>
+            <rect x="24" y="24" width="1" height="1" fill="#000"/>
+            <rect x="27" y="24" width="1" height="1" fill="#000"/>
+            <rect x="9" y="25" width="2" height="1" fill="#000"/>
+            <rect x="12" y="25" width="1" height="1" fill="#000"/>
+            <rect x="15" y="25" width="2" height="1" fill="#000"/>
+            <rect x="19" y="25" width="1" height="1" fill="#000"/>
+            <rect x="22" y="25" width="1" height="1" fill="#000"/>
+            <rect x="25" y="25" width="2" height="1" fill="#000"/>
+            <rect x="8" y="26" width="1" height="1" fill="#000"/>
+            <rect x="11" y="26" width="2" height="1" fill="#000"/>
+            <rect x="14" y="26" width="1" height="1" fill="#000"/>
+            <rect x="17" y="26" width="2" height="1" fill="#000"/>
+            <rect x="21" y="26" width="1" height="1" fill="#000"/>
+            <rect x="24" y="26" width="2" height="1" fill="#000"/>
+            <rect x="28" y="26" width="1" height="1" fill="#000"/>
+            <rect x="9" y="27" width="1" height="1" fill="#000"/>
+            <rect x="12" y="27" width="2" height="1" fill="#000"/>
+            <rect x="16" y="27" width="1" height="1" fill="#000"/>
+            <rect x="19" y="27" width="1" height="1" fill="#000"/>
+            <rect x="22" y="27" width="2" height="1" fill="#000"/>
+            <rect x="26" y="27" width="1" height="1" fill="#000"/>
+            <rect x="8" y="28" width="2" height="1" fill="#000"/>
+            <rect x="11" y="28" width="1" height="1" fill="#000"/>
+            <rect x="14" y="28" width="2" height="1" fill="#000"/>
+            <rect x="18" y="28" width="1" height="1" fill="#000"/>
+            <rect x="21" y="28" width="1" height="1" fill="#000"/>
+            <rect x="24" y="28" width="2" height="1" fill="#000"/>
+            <rect x="27" y="28" width="2" height="1" fill="#000"/>
+          </svg>
+        </div>
+      </div>
+ 
+      <!-- Tip -->
+      <div class="tip-box">
+        <div class="tip-icon">⚠️</div>
+        <div class="tip-text">Abra o app do seu banco, escolha pagar via PIX e escaneie o QR Code ou copie a chave acima.</div>
+      </div>
+    </div>
+ 
+    <!-- Comprovante -->
+    <div class="card">
+      <div class="upload-header">
+        <div class="label-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A56B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </div>
+        <div class="upload-header-text">Envie o comprovante</div>
+      </div>
+      <div class="upload-sub">Após realizar o pagamento, envie o comprovante.</div>
+ 
+      <div class="upload-area" onclick="document.getElementById('file-input').click()">
+        <div class="upload-cloud">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A56B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/>
+            <line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+          </svg>
+        </div>
+        <div class="upload-title">Clique para escolher o arquivo</div>
+        <div class="upload-hint">PNG, JPG ou PDF (máx. 10MB)</div>
+        <input id="file-input" type="file" accept=".png,.jpg,.jpeg,.pdf" style="display:none" onchange="fileChosen(this)"/>
+      </div>
+      <div class="file-chosen" id="file-chosen"></div>
+    </div>
+ 
+    <!-- Send -->
+    <button class="btn-send" onclick="enviar()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+      Enviar Comprovante
+    </button>
+ 
+    <!-- Success -->
+    <div class="success-box">
+      <div class="success-icon">✅</div>
+      <div>
+        <div class="success-title">Importante!</div>
+        <div class="success-text">Após enviar, aguarde a confirmação.<br>Deus abençoe sua generosidade!</div>
+      </div>
+    </div>
+ 
+  </div><!-- /content -->
+ 
+  <!-- URL Bar -->
+  <div class="url-bar">🔒 contribuicao.com.br</div>
+ 
+</div><!-- /wrapper -->
+ 
+<script>
+function switchTab(tab) {
+  document.getElementById('tab-dizimo').className = 'tab ' + (tab === 'dizimo' ? 'active' : 'inactive');
+  document.getElementById('tab-oferta').className = 'tab ' + (tab === 'oferta'  ? 'active' : 'inactive');
+}
+ 
+function copyKey() {
+  navigator.clipboard.writeText('12.345.678/0001-90').catch(() => {});
+  const lbl = document.getElementById('copy-label');
+  lbl.textContent = 'Copiado! ✓';
+  setTimeout(() => lbl.textContent = 'Copiar chave', 2200);
+}
+ 
+function formatVal(el) {
+  let v = el.value.replace(/\D/g, '');
+  if (!v) { el.value = ''; return; }
+  v = (parseInt(v, 10) / 100).toFixed(2);
+  el.value = 'R$ ' + v.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+ 
+function fileChosen(input) {
+  const el = document.getElementById('file-chosen');
+  if (input.files && input.files[0]) {
+    el.style.display = 'block';
+    el.textContent = '✓ ' + input.files[0].name;
+  }
+}
+ 
+function enviar() {
+  const nome  = document.getElementById('nome-input').value.trim();
+  const valor = document.getElementById('valor-input').value.trim();
+  if (!nome)  { alert('Por favor, informe seu nome completo.'); return; }
+  if (!valor || valor === 'R$ 0,00') { alert('Por favor, informe o valor da contribuição.'); return; }
+  alert('Comprovante enviado com sucesso!\nQue Deus abençoe sua generosidade. 🙏');
+}
+</script>
+</body>
+</html>
+ 

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Igreja Conectada — Sua igreja na palma da mão.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --p:#7C5CFC;--pd:#4B2FD9;--pl:#EEEDFE;--pm:#AFA9EC;
+  --gold:#F5A623;--green:#27AE60;--red:#E24B4A;--blue:#2D9CDB;
+  --bg:#F8F7FF;--card:#fff;--text:#1A1529;--muted:#7B7A8E;--border:rgba(124,92,252,0.13);
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+body{font-family:var(--font);background:#1A1529;color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+ 
+/* ── APP SHELL ── */
+.app-shell{display:flex;width:100%;height:100vh;background:#1A1529;overflow:hidden;box-shadow:0 12px 60px rgba(0,0,0,0.5);} 
+/* ── SIDEBAR ── */
+.sidebar{width:68px;background:#120F1E;display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:4px;flex-shrink:0;}
+.sidebar-logo{width:42px;height:42px;background:var(--p);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px;}
+.s-item{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;font-size:18px;position:relative;}
+.s-item:hover{background:rgba(124,92,252,0.2);}
+.s-item.active{background:var(--p);}
+.s-item .badge{position:absolute;top:6px;right:6px;width:8px;height:8px;background:#FF5A5A;border-radius:50%;border:2px solid #120F1E;}
+.s-sep{width:32px;height:1px;background:rgba(255,255,255,0.07);margin:6px 0;}
+ 
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;}
+ 
+/* ── TOP BAR ── */
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);}
+.topbar-sub{font-size:11px;color:var(--muted);}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--p);}
+.notif-btn{width:34px;height:34px;border-radius:8px;background:var(--pl);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative;}
+.notif-btn .dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#FF5A5A;border-radius:50%;}
+ 
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:20px;}
+.content::-webkit-scrollbar{width:4px;}
+.content::-webkit-scrollbar-thumb{background:var(--pm);border-radius:2px;}
+ 
+/* ── SCREENS ── */
+.screen{display:none;}
+.screen.active{display:block;}
+ 
+/* ── CARDS ── */
+.card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px;margin-bottom:12px;}
+.card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;}
+ 
+/* ── SPIRITUAL PANEL ── */
+.spiritual{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);border-radius:16px;padding:20px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;}
+.spiritual::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,0.06);border-radius:50%;}
+.spiritual-label{font-size:10px;font-weight:600;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.spiritual-verse{font-size:13px;font-weight:500;color:#fff;line-height:1.6;margin-bottom:4px;}
+.spiritual-ref{font-size:11px;color:rgba(255,255,255,0.5);}
+.spiritual-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;}
+.s-stat{background:rgba(255,255,255,0.1);border-radius:10px;padding:10px 8px;text-align:center;}
+.s-stat-icon{font-size:16px;margin-bottom:4px;}
+.s-stat-val{font-size:13px;font-weight:700;color:#fff;}
+.s-stat-lbl{font-size:9px;color:rgba(255,255,255,0.55);}
+ 
+/* ── QUICK GRID ── */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.q-item{background:#fff;border-radius:12px;border:1px solid var(--border);padding:12px 8px;text-align:center;cursor:pointer;transition:border-color .15s,transform .12s;}
+.q-item:hover{border-color:var(--p);transform:translateY(-2px);}
+.q-icon{font-size:20px;margin-bottom:6px;}
+.q-label{font-size:10px;font-weight:600;color:var(--muted);}
+ 
+/* ── EVENTS ── */
+.event-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.event-item:last-child{border-bottom:none;padding-bottom:0;}
+.event-date{width:38px;height:42px;background:var(--pl);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.event-day{font-size:16px;font-weight:800;color:var(--p);line-height:1;}
+.event-mon{font-size:9px;font-weight:600;color:var(--pm);text-transform:uppercase;}
+.event-info{flex:1;}
+.event-name{font-size:13px;font-weight:600;color:var(--text);}
+.event-time{font-size:11px;color:var(--muted);margin-top:2px;}
+.event-tag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:100px;}
+.tag-culto{background:#EEEDFE;color:var(--p);}
+.tag-vigilia{background:#FFF8EC;color:#B07D10;}
+.tag-jovens{background:#E3FCEC;color:#1A7A3C;}
+ 
+/* ── DIZIMO ── */
+.form-group{margin-bottom:12px;}
+.form-group label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;}
+.type-pills{display:flex;gap:8px;}
+.pill{padding:7px 14px;border-radius:100px;border:1.5px solid var(--border);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s;user-select:none;}
+.pill.active,.pill:hover{background:var(--p);border-color:var(--p);color:#fff;}
+.dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.dest-item{padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);font-size:12px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;user-select:none;}
+.dest-item.active,.dest-item:hover{border-color:var(--p);background:var(--pl);color:var(--p);}
+.amount-input{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:#fff;}
+.amount-input span{font-size:14px;font-weight:700;color:var(--muted);}
+.amount-input input{border:none;outline:none;font-size:20px;font-weight:800;color:var(--text);font-family:var(--font);width:100%;background:transparent;}
+.btn-send{width:100%;background:var(--p);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);transition:.15s;}
+.btn-send:hover{background:var(--pd);}
+.hist-table{width:100%;border-collapse:collapse;font-size:12px;}
+.hist-table th{text-align:left;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--border);}
+.hist-table td{padding:9px 4px;border-bottom:1px solid rgba(124,92,252,0.06);color:var(--text);}
+.hist-table tr:last-child td{border-bottom:none;}
+.val-chip{font-weight:700;color:var(--green);}
+.type-chip{font-size:10px;padding:2px 7px;border-radius:100px;font-weight:600;}
+.tc-dizimo{background:#EEEDFE;color:var(--p);}
+.tc-oferta{background:#E3FCEC;color:#1A7A3C;}
+ 
+/* ── LIÇÕES ── */
+.licao-card{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);}
+.licao-card:last-child{border-bottom:none;}
+.licao-thumb{width:52px;height:52px;border-radius:10px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.licao-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.licao-sub{font-size:11px;color:var(--muted);}
+.licao-tags{display:flex;gap:5px;margin-top:6px;}
+.ltag{font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;background:var(--pl);color:var(--p);}
+.progress-bar{height:4px;background:rgba(124,92,252,0.1);border-radius:2px;margin-top:8px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--p);border-radius:2px;}
+ 
+/* ── ORAÇÃO ── */
+.oracao-input{display:flex;gap:8px;margin-bottom:12px;}
+.oracao-input textarea{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;font-family:var(--font);resize:none;height:64px;outline:none;color:var(--text);}
+.oracao-input textarea:focus{border-color:var(--p);}
+.btn-pray{background:var(--p);color:#fff;border:none;border-radius:10px;width:44px;cursor:pointer;font-size:18px;flex-shrink:0;}
+.prayer-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);}
+.prayer-item:last-child{border-bottom:none;}
+.prayer-avatar{width:32px;height:32px;border-radius:50%;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--p);flex-shrink:0;}
+.prayer-name{font-size:12px;font-weight:700;color:var(--text);}
+.prayer-text{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.prayer-actions{display:flex;gap:6px;margin-top:6px;}
+.pray-btn{font-size:10px;font-weight:600;padding:3px 9px;border-radius:100px;border:1px solid var(--border);background:none;cursor:pointer;color:var(--muted);font-family:var(--font);}
+.pray-btn:hover{background:var(--pl);color:var(--p);border-color:var(--p);}
+ 
+/* ── AVISOS ── */
+.aviso-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);}
+.aviso-item:last-child{border-bottom:none;}
+.aviso-dot{width:8px;height:8px;border-radius:50%;background:var(--p);margin-top:4px;flex-shrink:0;}
+.aviso-title{font-size:13px;font-weight:700;color:var(--text);}
+.aviso-body{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.aviso-time{font-size:10px;color:var(--pm);margin-top:4px;}
+ 
+/* ── MINISTÉRIOS ── */
+.min-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.min-card{border-radius:12px;padding:14px;border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:.15s;}
+.min-card:hover{border-color:var(--p);transform:translateY(-2px);}
+.min-icon{font-size:24px;margin-bottom:8px;}
+.min-name{font-size:13px;font-weight:700;color:var(--text);}
+.min-count{font-size:11px;color:var(--muted);margin-top:2px;}
+.min-aviso{font-size:11px;margin-top:8px;padding:6px 8px;background:var(--pl);border-radius:6px;color:var(--p);}
+ 
+/* ── AO VIVO ── */
+.live-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:12px;}
+.live-thumb{height:110px;background:linear-gradient(135deg,#1A1529 0%,#2D1B69 100%);display:flex;align-items:center;justify-content:center;position:relative;}
+.live-badge{position:absolute;top:10px;left:10px;background:#FF5A5A;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;display:flex;align-items:center;gap:4px;}
+.live-badge .blink{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.play-btn{width:48px;height:48px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid rgba(255,255,255,0.3);cursor:pointer;}
+.live-info{padding:12px;}
+.live-title{font-size:13px;font-weight:700;color:var(--text);}
+.live-meta{font-size:11px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.live-src{font-size:10px;font-weight:600;padding:2px 8px;border-radius:100px;}
+.live-src.yt{background:#FFEAEA;color:#C0392B;}
+.live-src.fb{background:#EAF2FF;color:#1565C0;}
+ 
+/* ── ADMIN ── */
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.admin-stat{background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;text-align:center;}
+.admin-stat-val{font-size:26px;font-weight:800;color:var(--p);}
+.admin-stat-lbl{font-size:11px;color:var(--muted);margin-top:4px;}
+.admin-actions{display:flex;flex-direction:column;gap:8px;}
+.admin-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-radius:12px;border:1.5px solid var(--border);cursor:pointer;transition:.15s;text-decoration:none;}
+.admin-btn:hover{border-color:var(--p);background:var(--pl);}
+.admin-btn-icon{font-size:20px;width:36px;height:36px;background:var(--pl);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.admin-btn-text{font-size:13px;font-weight:700;color:var(--text);}
+.admin-btn-sub{font-size:11px;color:var(--muted);}
+ 
+/* ── CALENDAR MINI ── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;}
+.cal-head{font-size:9px;font-weight:700;color:var(--muted);padding:4px 0;}
+.cal-day{font-size:10px;padding:5px 2px;color:var(--muted);position:relative;border-radius:6px;}
+.cal-day.has-event::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--p);margin:1px auto 0;}
+.cal-day.today{background:var(--p);color:#fff;font-weight:700;}
+.cal-day.today::after{display:none;}
+ 
+/* ── SEC TITLE ── */
+.sec-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;}
+ 
+/* ── CONTRIB TOTAL ── */
+.contrib-total{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.contrib-total span:first-child{font-size:12px;color:var(--muted);}
+.contrib-total span:last-child{font-size:16px;font-weight:800;color:var(--green);}
+@media (max-width:768px){
+  .app-shell{
+    flex-direction:column;
+    width:100%;
+    height:100vh;
+  }
+
+  .sidebar{
+    width:100%;
+    height:60px;
+    flex-direction:row;
+    justify-content:space-around;
+    padding:0;
+  }
+
+  .main{
+    width:100%;
+    height:calc(100vh - 60px);
+  }
+
+  .quick-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .spiritual-grid,
+  .min-grid,
+  .admin-grid,
+  .dest-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+ 
+<div class="app-shell">
+ 
+  <!-- ══ SIDEBAR ══ -->
+  <div class="sidebar">
+    <div class="sidebar-logo">⛪</div>
+    <div class="s-item active" onclick="show('home',this)" title="Início">🏠</div>
+    <div class="s-item" onclick="show('licoes',this)" title="Lições">📖</div>
+    <div class="s-item" onclick="show('agenda',this)" title="Agenda">📅</div>
+    <div class="s-item" onclick="show('live',this)" title="Ao Vivo">🎥</div>
+    <div class="s-item" onclick="show('oracao',this)" title="Oração">🙏<span class="badge"></span></div>
+    <div class="s-item" onclick="show('avisos',this)" title="Avisos">📢<span class="badge"></span></div>
+    <div class="s-sep"></div>
+    <div class="s-item" onclick="show('dizimo',this)" title="Dízimos">💰</div>
+    <div class="s-item" onclick="show('ministerios',this)" title="Ministérios">👥</div>
+    <div class="s-sep"></div>
+    <div class="s-item" onclick="show('admin',this)" title="Pastor/Admin">🔒</div>
+  </div>
+ 
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+ 
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Painel Espiritual</div>
+        <div class="topbar-sub">Domingo, 19 de junho de 2026</div>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-btn">🔔<div class="dot"></div></div>
+        <div class="avatar">MJ</div>
+      </div>
+    </div>
+ 
+    <!-- CONTENT -->
+    <div class="content">
+ 
+      <!-- ══════ HOME ══════ -->
+      <div class="screen active" id="screen-home">
+ 
+        <div class="spiritual">
+          <div class="spiritual-label">📖 Versículo do dia</div>
+          <div class="spiritual-verse">"Porque sou eu que conheço os planos que tenho para vocês, planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro."</div>
+          <div class="spiritual-ref">— Jeremias 29:11</div>
+          <div class="spiritual-grid">
+            <div class="s-stat"><div class="s-stat-icon">📅</div><div class="s-stat-val">Dom 19h</div><div class="s-stat-lbl">Próximo culto</div></div>
+            <div class="s-stat"><div class="s-stat-icon">🙏</div><div class="s-stat-val">Família</div><div class="s-stat-lbl">Motivo da semana</div></div>
+            <div class="s-stat"><div class="s-stat-icon">📊</div><div class="s-stat-val">87%</div><div class="s-stat-lbl">Participação</div></div>
+          </div>
+        </div>
+ 
+        <div class="sec-title">Acesso rápido</div>
+        <div class="quick-grid">
+          <div class="q-item" onclick="show('licoes')"><div class="q-icon">📖</div><div class="q-label">Lições</div></div>
+          <div class="q-item" onclick="show('live')"><div class="q-icon">🎥</div><div class="q-label">Ao vivo</div></div>
+          <div class="q-item" onclick="show('dizimo')"><div class="q-icon">💰</div><div class="q-label">Dízimos</div></div>
+          <div class="q-item" onclick="show('oracao')"><div class="q-icon">🙏</div><div class="q-label">Oração</div></div>
+          <div class="q-item" onclick="show('agenda')"><div class="q-icon">📅</div><div class="q-label">Agenda</div></div>
+          <div class="q-item" onclick="show('ministerios')"><div class="q-icon">👥</div><div class="q-label">Ministérios</div></div>
+          <div class="q-item" onclick="show('avisos')"><div class="q-icon">📢</div><div class="q-label">Avisos</div></div>
+          <div class="q-item" onclick="show('admin')"><div class="q-icon">🔒</div><div class="q-label">Admin</div></div>
+        </div>
+ 
+        <div class="card">
+          <div class="card-title">📅 Próximos eventos</div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">22</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Culto de Domingo</div><div class="event-time">🕗 19:00 · Templo principal</div></div>
+            <span class="event-tag tag-culto">Culto</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">24</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Ensaio do Louvor</div><div class="event-time">🕖 19:00 · Salão lateral</div></div>
+            <span class="event-tag tag-jovens">Louvor</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">27</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Vigília de Oração</div><div class="event-time">🕙 22:00 · Templo principal</div></div>
+            <span class="event-tag tag-vigilia">Vigília</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════ DÍZIMOS ══════ -->
+      <div class="screen" id="screen-dizimo">
+        <div class="card">
+          <div class="card-title">💰 Nova contribuição</div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <div class="type-pills">
+              <div class="pill active" onclick="setPill(this)">Dízimo</div>
+              <div class="pill" onclick="setPill(this)">Oferta</div>
+              <div class="pill" onclick="setPill(this)">Missão</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Destino</label>
+            <div class="dest-grid">
+              <div class="dest-item active" onclick="setDest(this)">⛪ Igreja</div>
+              <div class="dest-item" onclick="setDest(this)">🌍 Missões</div>
+              <div class="dest-item" onclick="setDest(this)">🏗️ Construção</div>
+              <div class="dest-item" onclick="setDest(this)">❤️ Ação Social</div>
+              <div class="dest-item" onclick="setDest(this)">🎉 Evento Especial</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Valor</label>
+            <div class="amount-input"><span>R$</span><input type="number" value="100" placeholder="0,00"/></div>
+          </div>
+          <a href="contribuicao.html">
+  <button onclick="window.location.href='contribuicao.html'">
+    Contribuir Agora
+</button>
+</a>
+        </div>
+        <div class="card">
+          <div class="card-title">📋 Histórico de contribuições</div>
+          <table class="hist-table">
+            <thead><tr><th>Data</th><th>Tipo</th><th>Destino</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>20/06/26</td><td><span class="type-chip tc-oferta">Oferta</span></td><td>Construção</td><td class="val-chip">R$ 30</td></tr>
+              <tr><td>15/06/26</td><td><span class="type-chip tc-oferta">Oferta</span></td><td>Missões</td><td class="val-chip">R$ 50</td></tr>
+              <tr><td>10/06/26</td><td><span class="type-chip tc-dizimo">Dízimo</span></td><td>Igreja</td><td class="val-chip">R$ 100</td></tr>
+              <tr><td>01/06/26</td><td><span class="type-chip tc-dizimo">Dízimo</span></td><td>Igreja</td><td class="val-chip">R$ 100</td></tr>
+            </tbody>
+          </table>
+          <div class="contrib-total"><span>Total em junho</span><span>R$ 280,00</span></div>
+        </div>
+      </div>
+ 
+      <!-- ══════ LIÇÕES ══════ -->
+      <div class="screen" id="screen-licoes">
+        <div class="card">
+          <div class="card-title">🟣 Lição atual — Semana 24</div>
+          <div class="licao-card" style="padding-top:0;">
+            <div class="licao-thumb">📖</div>
+            <div style="flex:1;">
+              <div style="margin-top:10px;">
+  <a href="https://www.estudantesdabiblia.com.br/cpad_sumario_2026_2t.htm" target="_blank">
+    <button style="background:#1A56B4;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">
+      Abrir Lição
+    </button>
+  </a>
+</div>
+              <div class="licao-sub">Mateus 17:20 · Pr. Ricardo Santos</div>
+              <div class="licao-tags"><span class="ltag">PDF</span><span class="ltag">Vídeo</span><span class="ltag">Notas</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65%;"></div></div>
+              <div style="font-size:10px;color:var(--muted);margin-top:4px;">65% concluído</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📚 Lições anteriores</div>
+          <div class="licao-card">
+            <div class="licao-thumb">✝️</div>
+            <div style="flex:1;"><div class="licao-title">A graça que transforma</div><div class="licao-sub">Efésios 2:8 · Semana 23</div><div class="licao-tags"><span class="ltag">PDF</span><span class="ltag">Vídeo</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green);"></div></div><div style="font-size:10px;color:var(--green);margin-top:4px;font-weight:600;">✓ Concluída</div></div>
+          </div>
+          <div class="licao-card">
+            <div class="licao-thumb">🕊️</div>
+            <div style="flex:1;"><div class="licao-title">O fruto do Espírito</div><div class="licao-sub">Gálatas 5:22 · Semana 22</div><div class="licao-tags"><span class="ltag">PDF</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green);"></div></div><div style="font-size:10px;color:var(--green);margin-top:4px;font-weight:600;">✓ Concluída</div></div>
+          </div>
+          <div class="licao-card">
+            <div class="licao-thumb">🙌</div>
+            <div style="flex:1;"><div class="licao-title">Adoração em espírito e verdade</div><div class="licao-sub">João 4:24 · Semana 21</div><div class="licao-tags"><span class="ltag">PDF</span><span class="ltag">Vídeo</span><span class="ltag">Notas</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green);"></div></div><div style="font-size:10px;color:var(--green);margin-top:4px;font-weight:600;">✓ Concluída</div></div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════ AGENDA ══════ -->
+      <div class="screen" id="screen-agenda">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div class="card-title" style="margin:0;">Junho 2026</div>
+            <div style="display:flex;gap:6px;">
+              <button style="background:var(--pl);border:none;border-radius:6px;width:26px;height:26px;cursor:pointer;color:var(--p);font-weight:700;font-family:var(--font);">‹</button>
+              <button style="background:var(--pl);border:none;border-radius:6px;width:26px;height:26px;cursor:pointer;color:var(--p);font-weight:700;font-family:var(--font);">›</button>
+            </div>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-head">D</div><div class="cal-head">S</div><div class="cal-head">T</div><div class="cal-head">Q</div><div class="cal-head">Q</div><div class="cal-head">S</div><div class="cal-head">S</div>
+            <div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day">1</div>
+            <div class="cal-day has-event">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day has-event">7</div><div class="cal-day">8</div>
+            <div class="cal-day has-event">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day has-event">14</div><div class="cal-day">15</div>
+            <div class="cal-day has-event">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day today">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day has-event">22</div>
+            <div class="cal-day">23</div><div class="cal-day has-event">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day has-event">27</div><div class="cal-day">28</div><div class="cal-day has-event">29</div>
+            <div class="cal-day">30</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Eventos do mês</div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">19</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Culto de Domingo</div><div class="event-time">🕗 19:00 · Templo principal</div></div>
+            <span class="event-tag tag-culto">Hoje</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">22</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Culto de Domingo</div><div class="event-time">🕗 19:00 · Templo principal</div></div>
+            <span class="event-tag tag-culto">Culto</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">24</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Ensaio do Louvor</div><div class="event-time">🕖 19:00 · Salão lateral</div></div>
+            <span class="event-tag tag-jovens">Louvor</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day">27</div><div class="event-mon">Jun</div></div>
+            <div class="event-info"><div class="event-name">Vigília de Oração</div><div class="event-time">🕙 22:00 · Templo</div></div>
+            <span class="event-tag tag-vigilia">Vigília</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════ AO VIVO ══════ -->
+      <div class="screen" id="screen-live">
+        <div class="live-card">
+          <div class="live-thumb">
+            <div class="live-badge"><span class="blink"></span>AO VIVO</div>
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="live-info">
+            <div class="live-title">Culto de Domingo — "A fé que move montanhas"</div>
+            <div class="live-meta"><span class="live-src yt">YouTube</span><span>🔴 1.243 assistindo</span><span>Pr. Ricardo Santos</span></div>
+          </div>
+        </div>
+        <div class="live-card">
+          <div class="live-thumb" style="background:linear-gradient(135deg,#1A237E 0%,#283593 100%);">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="live-info">
+            <div class="live-title">Culto de Quarta — Estudo Bíblico</div>
+            <div class="live-meta"><span class="live-src fb">Facebook</span><span>⏺ Gravado</span><span>Pr. João Mendes</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🔗 Plataformas conectadas</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#FFF5F5;border-radius:10px;">
+              <span style="font-size:20px;">▶️</span>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:#C0392B;">YouTube</div><div style="font-size:11px;color:var(--muted);">@IgrejaConectada</div></div>
+              <span style="font-size:10px;font-weight:700;color:#C0392B;background:#FFEAEA;padding:3px 8px;border-radius:100px;">Conectado</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#EAF2FF;border-radius:10px;">
+              <span style="font-size:20px;">📘</span>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:#1565C0;">Facebook</div><div style="font-size:11px;color:var(--muted);">/igrejaconectadaoficial</div></div>
+              <span style="font-size:10px;font-weight:700;color:#1565C0;background:#EAF2FF;padding:3px 8px;border-radius:100px;">Conectado</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#F0F0F0;border-radius:10px;">
+              <span style="font-size:20px;">🌐</span>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:#555;">Site da Igreja</div><div style="font-size:11px;color:var(--muted);">www.igrejaconectada.com.br</div></div>
+              <span style="font-size:10px;font-weight:700;color:#555;background:#E0E0E0;padding:3px 8px;border-radius:100px;">Conectado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════ ORAÇÃO ══════ -->
+      <div class="screen" id="screen-oracao">
+        <div class="card">
+          <div class="card-title">🙏 Enviar pedido de oração</div>
+          <div class="oracao-input">
+            <textarea placeholder="Escreva seu pedido de oração..."></textarea>
+            <button class="btn-pray" onclick="alert('Pedido enviado! A liderança intercederá por você. 🙏')">🙏</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">Sua liderança receberá e intercederá por você.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Pedidos da comunidade</div>
+          <div class="prayer-item">
+            <div class="prayer-avatar">MJ</div>
+            <div style="flex:1;"><div class="prayer-name">Maria Josefa</div><div class="prayer-text">"Peço oração pela minha família, estamos passando por um momento difícil e precisamos da graça de Deus."</div><div class="prayer-actions"><button class="pray-btn">🙏 Orar (24)</button><button class="pray-btn">❤️ Amém</button></div></div>
+          </div>
+          <div class="prayer-item">
+            <div class="prayer-avatar">JP</div>
+            <div style="flex:1;"><div class="prayer-name">João Paulo</div><div class="prayer-text">"Pedido de cura para minha mãe, que está hospitalizada. Cremos na restauração!"</div><div class="prayer-actions"><button class="pray-btn">🙏 Orar (41)</button><button class="pray-btn">❤️ Amém</button></div></div>
+          </div>
+          <div class="prayer-item">
+            <div class="prayer-avatar">AS</div>
+            <div style="flex:1;"><div class="prayer-name">Ana Silva</div><div class="prayer-text">"Oração por direção profissional. Acredito que Deus tem o melhor para minha vida."</div><div class="prayer-actions"><button class="pray-btn">🙏 Orar (17)</button><button class="pray-btn">❤️ Amém</button></div></div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════ AVISOS ══════ -->
+      <div class="screen" id="screen-avisos">
+        <div class="card">
+          <div class="card-title">📢 Mural de avisos</div>
+          <div class="aviso-item"><div class="aviso-dot"></div><div><div class="aviso-title">Ensaio do louvor — sexta-feira</div><div class="aviso-body">O ensaio do ministério de louvor acontecerá na sexta-feira às 19h. Presença obrigatória para todos os membros do ministério.</div><div class="aviso-time">Publicado há 2 horas · Pr. Ricardo Santos</div></div></div>
+          <div class="aviso-item"><div class="aviso-dot" style="background:var(--gold);"></div><div><div class="aviso-title">Campanha de arrecadação — Reforma do salão</div><div class="aviso-body">A campanha de arrecadação para a reforma do salão de eventos continua. Contamos com a participação de todos!</div><div class="aviso-time">Publicado há 1 dia · Administração</div></div></div>
+          <div class="aviso-item"><div class="aviso-dot" style="background:var(--green);"></div><div><div class="aviso-title">Congresso de Jovens — julho</div><div class="aviso-body">As inscrições para o Congresso de Jovens 2026 estão abertas. Vagas limitadas! Inscreva-se pelo app.</div><div class="aviso-time">Publicado há 3 dias · Ministério Jovens</div></div></div>
+          <div class="aviso-item"><div class="aviso-dot" style="background:var(--muted);"></div><div><div class="aviso-title">Escala de limpeza — semana 25</div><div class="aviso-body">A escala de limpeza desta semana foi publicada. Confira no mural físico ou acesse sua área de ministério.</div><div class="aviso-time">Publicado há 5 dias · Recepção</div></div></div>
+        </div>
+      </div>
+ 
+      <!-- ══════ MINISTÉRIOS ══════ -->
+      <div class="screen" id="screen-ministerios">
+        <div class="sec-title">Ministérios da Igreja</div>
+        <div class="min-grid">
+          <div class="min-card"><div class="min-icon">🎸</div><div class="min-name">Louvor</div><div class="min-count">18 membros</div><div class="min-aviso">Ensaio sex 19h</div></div>
+          <div class="min-card"><div class="min-icon">🔥</div><div class="min-name">Jovens</div><div class="min-count">54 membros</div><div class="min-aviso">Congresso em jul</div></div>
+          <div class="min-card"><div class="min-icon">🧒</div><div class="min-name">Crianças</div><div class="min-count">32 membros</div><div class="min-aviso">Reunião dom 18h</div></div>
+          <div class="min-card"><div class="min-icon">🤝</div><div class="min-name">Recepção</div><div class="min-count">12 membros</div><div class="min-aviso">Escala publicada</div></div>
+          <div class="min-card"><div class="min-icon">🙏</div><div class="min-name">Intercessão</div><div class="min-count">21 membros</div><div class="min-aviso">Vigília dom 22h</div></div>
+          <div class="min-card"><div class="min-icon">❤️</div><div class="min-name">Ação Social</div><div class="min-count">15 membros</div><div class="min-aviso">Arrecadação ativa</div></div>
+        </div>
+      </div>
+ 
+      <!-- ══════ ADMIN ══════ -->
+      <div class="screen" id="screen-admin">
+        <div class="card" style="background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);border:none;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="font-size:22px;">🔒</span>
+            <div><div style="font-size:15px;font-weight:800;color:#fff;">Área do Pastor / Admin</div><div style="font-size:11px;color:rgba(255,255,255,0.65);">Acesso restrito à liderança</div></div>
+          </div>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-stat"><div class="admin-stat-val">347</div><div class="admin-stat-lbl">Membros cadastrados</div></div>
+          <div class="admin-stat"><div class="admin-stat-val">R$ 4.820</div><div class="admin-stat-lbl">Contribuições no mês</div></div>
+          <div class="admin-stat"><div class="admin-stat-val">12</div><div class="admin-stat-lbl">Eventos em junho</div></div>
+          <div class="admin-stat"><div class="admin-stat-val">87%</div><div class="admin-stat-lbl">Participação média</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Ações administrativas</div>
+          <div class="admin-actions">
+            <div class="admin-btn" onclick="alert('Cadastrar novo membro')"><div class="admin-btn-icon">👤</div><div><div class="admin-btn-text">Cadastrar membros</div><div class="admin-btn-sub">Adicionar ou editar membros</div></div></div>
+            <div class="admin-btn" onclick="alert('Publicar aviso')"><div class="admin-btn-icon">📢</div><div><div class="admin-btn-text">Publicar aviso</div><div class="admin-btn-sub">Enviar para toda a comunidade</div></div></div>
+            <div class="admin-btn" onclick="alert('Adicionar lição')"><div class="admin-btn-icon">📖</div><div><div class="admin-btn-text">Adicionar lição</div><div class="admin-btn-sub">PDF, vídeo ou texto</div></div></div>
+            <div class="admin-btn" onclick="alert('Relatório de contribuições')"><div class="admin-btn-icon">📊</div><div><div class="admin-btn-text">Relatório de contribuições</div><div class="admin-btn-sub">Exportar em PDF ou Excel</div></div></div>
+            <div class="admin-btn" onclick="alert('Gerenciar eventos')"><div class="admin-btn-icon">📅</div><div><div class="admin-btn-text">Gerenciar eventos</div><div class="admin-btn-sub">Criar, editar ou excluir</div></div></div>
+            <div class="admin-btn" onclick="alert('Pedidos de oração')"><div class="admin-btn-icon">🙏</div><div><div class="admin-btn-text">Ver pedidos de oração</div><div class="admin-btn-sub">Acompanhar e responder</div></div></div>
+          </div>
+        </div>
+      </div>
+ 
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app-shell -->
+ 
+<script>
+const titles = {
+  home:'Painel Espiritual', dizimo:'Dízimos e Ofertas',
+  licoes:'Lições Bíblicas', agenda:'Agenda da Igreja',
+  live:'Cultos ao Vivo', oracao:'Pedidos de Oração',
+  avisos:'Mural de Avisos', ministerios:'Ministérios',
+  admin:'Pastor / Admin'
+};
+ 
+let currentSidebarEl = document.querySelector('.s-item.active');
+ 
+function show(id, sidebarEl) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.s-item').forEach(s => s.classList.remove('active'));
+  const sc = document.getElementById('screen-'+id);
+  if(sc) sc.classList.add('active');
+  document.getElementById('topbar-title').textContent = titles[id] || id;
+  if(sidebarEl) sidebarEl.classList.add('active');
+  // scroll to top
+  document.querySelector('.content').scrollTop = 0;
+}
+ 
+function setPill(el) {
+  el.closest('.type-pills').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+ 
+function setDest(el) {
+  el.closest('.dest-grid').querySelectorAll('.dest-item').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
